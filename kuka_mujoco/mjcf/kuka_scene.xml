@@ -1,5 +1,5 @@
 <mujoco model="kuka_pendulum_balancer_scene">
-	<option timestep="0.002"
+	<option timestep="0.001"
         gravity="0 0 -9.81"
         integrator="implicitfast"/>
 	<visual>
@@ -29,5 +29,17 @@
 		
 		<attach model="kuka" body="lbr_link_0" prefix=""/>
 	</worldbody>
+
+	<!-- link_0 is welded to the world, so MuJoCo does not filter its parent-child contact with link_1;
+	     their collision meshes overlap by ~1 cm and would produce a permanent spurious contact. -->
+	<contact>
+		<exclude body1="lbr_link_0" body2="lbr_link_1"/>
+	</contact>
+
+	<!-- Balancing pose: arm reaching out horizontally, flange pointing radially outward (horizontal hinge axis),
+	     pendulum upright at pendulum_joint = 0. qpos = A1..A7, pendulum_joint -->
+	<keyframe>
+		<key name="balance" qpos="0 1.5707963 0 0 0 0 0 0"/>
+	</keyframe>
 
 </mujoco>
