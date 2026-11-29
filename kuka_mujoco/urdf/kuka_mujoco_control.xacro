@@ -3,6 +3,7 @@
 
   <ros2_control name="MujocoSystem" type="system">
     <hardware>
+      <param name="initial_keyframe">balance</param>
       <plugin>mujoco_ros2_control/MujocoSystemInterface</plugin>
 
       <param name="mujoco_model">$(find kuka_mujoco)/mjcf/kuka_scene.xml</param>
